@@ -41,7 +41,8 @@ html, body {
   font-size: 14px;
   line-height: 1.45;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  max-width: 100%;
+  overflow-x: clip;
 }
 a { color: var(--mint); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -189,6 +190,13 @@ button, select, input {
   border-radius: var(--radius);
   padding: 16px;
   margin-bottom: 16px;
+  min-width: 0;
+  max-width: 100%;
+}
+.card-header > div { min-width: 0; max-width: 100%; }
+.card-title, .card-sub, .tl-title, .tl-desc, .lore-card h3, .lore-card p {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
 }
 .card-header {
   display: flex;
@@ -210,9 +218,13 @@ button, select, input {
   font-size: 12px;
   color: var(--muted);
 }
-.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.grid-2 > *, .grid-3 > *, .grid-4 > *, .bracket-grid > *, .timeline > *, .trophy-grid > *, .kpi-strip > * {
+  min-width: 0;
+  max-width: 100%;
+}
 .kpi-strip {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
@@ -317,8 +329,13 @@ button, select, input {
 
 /* Tables */
 .table-wrap {
+  display: block;
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
   border-radius: 10px;
   border: 1px solid var(--border);
 }
@@ -382,7 +399,7 @@ tr:hover td { background: rgba(255,255,255,0.025); }
 /* Trophy Wall */
 .trophy-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr));
   gap: 10px;
 }
 .trophy-card {
@@ -541,7 +558,7 @@ tr:hover td { background: rgba(255,255,255,0.025); }
 /* Timeline */
 .timeline {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
   gap: 10px;
 }
 .tl-item {
@@ -558,7 +575,7 @@ tr:hover td { background: rgba(255,255,255,0.025); }
 /* Bracket grid */
 .bracket-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
   gap: 10px;
 }
 
@@ -603,8 +620,9 @@ footer {
 }
 
 @media (max-width: 860px) {
-  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-  .trade-sides { grid-template-columns: 1fr; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); }
+  .trade-sides { grid-template-columns: minmax(0, 1fr); }
+  .card { padding: 12px; }
 }
 </style>
 </head>
